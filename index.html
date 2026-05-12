@@ -35,87 +35,6 @@
     .total-label { font-size: 0.85rem; color: #666; margin-bottom: 0.25rem; }
     .total-amount { font-size: 2.4rem; font-weight: 700; color: #111; }
 
-    /* Week navigation */
-    .week-nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-    }
-
-    .week-label { font-size: 0.9rem; font-weight: 600; color: #444; }
-
-    .nav-btn {
-      background: none;
-      border: 1.5px solid #ddd;
-      border-radius: 6px;
-      width: 2rem;
-      height: 2rem;
-      cursor: pointer;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #555;
-      transition: border-color 0.15s, color 0.15s;
-      line-height: 1;
-    }
-
-    .nav-btn:hover { border-color: #4f46e5; color: #4f46e5; }
-
-    /* Day tabs */
-    .day-tabs {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 0.35rem;
-    }
-
-    .day-tab {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0.5rem 0.2rem;
-      border: 1.5px solid #eee;
-      border-radius: 10px;
-      background: #fafafa;
-      cursor: pointer;
-      gap: 0.15rem;
-      transition: all 0.15s;
-    }
-
-    .day-tab:hover:not(.active) { border-color: #c7d2fe; background: #eef2ff; }
-
-    .day-tab.today:not(.active) { border-color: #4f46e5; }
-
-    .day-tab.active {
-      background: #4f46e5;
-      border-color: #4f46e5;
-      color: #fff;
-    }
-
-    .day-name {
-      font-size: 0.6rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      opacity: 0.65;
-    }
-
-    .day-tab.active .day-name { opacity: 0.8; }
-
-    .day-num { font-size: 1rem; font-weight: 700; line-height: 1; }
-
-    .day-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #4f46e5;
-    }
-
-    .day-tab.active .day-dot { background: #a5b4fc; }
-
-    .day-spacer { height: 4px; }
-
     /* List */
     form {
       display: flex;
@@ -231,6 +150,50 @@
     .badge.shopping      { background: #ffedd5; color: #9a3412; }
     .badge.other         { background: #f3f4f6; color: #374151; }
 
+    .filter-toggle {
+      display: flex;
+      background: #f3f4f6;
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+      margin-top: 1rem;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      padding: 0.4rem 0.75rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: none;
+      color: #666;
+      transition: all 0.15s;
+    }
+
+    .toggle-btn.active {
+      background: #fff;
+      color: #4f46e5;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .date-group-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.3rem 0.85rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #999;
+      background: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.5rem;
+    }
+
+    .date-group-header:first-child { margin-top: 0; }
+
     /* Chart */
     .chart-wrap {
       display: flex;
@@ -264,6 +227,55 @@
     .legend-pct  { color: #999; font-size: 0.75rem; width: 2.5rem; text-align: right; }
 
     #chart-card h2 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+
+    .export-btn {
+      background: none;
+      border: 1.5px solid #ddd;
+      border-radius: 6px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #555;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .export-btn:hover { border-color: #4f46e5; color: #4f46e5; }
+
+    @media (max-width: 480px) {
+      body { padding: 1rem 0.75rem; }
+
+      .container { gap: 1rem; }
+
+      .card { padding: 1.1rem 1rem; }
+
+      h1 { font-size: 1.3rem; }
+
+      .total-amount { font-size: 2rem; }
+
+      /* Prevent iOS from zooming in on input focus */
+      input, select { font-size: 1rem; }
+
+      /* Stack chart vertically on small screens */
+      .chart-wrap {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .chart-legend { width: 100%; }
+
+      /* Larger touch targets for delete */
+      .delete-btn {
+        padding: 0.5rem 0.5rem 0.5rem 0.75rem;
+        font-size: 1.1rem;
+      }
+
+      /* Wrap list header if needed */
+      .list-header { flex-wrap: wrap; gap: 0.4rem; }
+
+      /* Full-width submit button already is, ensure form fields are comfortable */
+      .row { gap: 0.5rem; }
+    }
   </style>
 </head>
 <body>
@@ -271,8 +283,12 @@
     <h1>Expense Tracker</h1>
 
     <div class="card">
-      <div class="total-label">This week</div>
+      <div class="total-label" id="total-label">This month</div>
       <div class="total-amount" id="total">₹0.00</div>
+      <div class="filter-toggle">
+        <button class="toggle-btn active" id="btn-month">This Month</button>
+        <button class="toggle-btn" id="btn-all">All Time</button>
+      </div>
     </div>
 
     <div class="card" id="chart-card">
@@ -281,22 +297,16 @@
         <canvas id="cat-chart" width="160" height="160" style="flex-shrink:0"></canvas>
         <div id="chart-legend" class="chart-legend"></div>
       </div>
-      <p class="empty" id="chart-empty" style="display:none">No expenses this week.</p>
-    </div>
-
-    <div class="card">
-      <div class="week-nav">
-        <button class="nav-btn" id="prev-week">&#8249;</button>
-        <span class="week-label" id="week-label"></span>
-        <button class="nav-btn" id="next-week">&#8250;</button>
-      </div>
-      <div class="day-tabs" id="day-tabs"></div>
+      <p class="empty" id="chart-empty" style="display:none">No expenses yet.</p>
     </div>
 
     <div class="card">
       <div class="list-header">
         <h2 id="day-heading"></h2>
-        <span class="day-total" id="day-total"></span>
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <span class="day-total" id="day-total"></span>
+          <button class="export-btn" id="export-btn">↓ CSV</button>
+        </div>
       </div>
       <ul id="expense-list"></ul>
       <p class="empty" id="empty-msg">No expenses yet.</p>
@@ -304,7 +314,7 @@
 
     <div class="card">
       <form id="expense-form">
-        <h2>Add to <span id="add-to-day" style="color:#4f46e5"></span></h2>
+        <h2>Add Expense</h2>
         <div>
           <label for="name">Name</label>
           <input id="name" type="text" placeholder="e.g. Grocery run" required />
@@ -356,31 +366,6 @@
       return `${y}-${m}-${dy}`;
     }
 
-    function getMonday(date) {
-      const d   = new Date(date);
-      const dow = d.getDay();
-      d.setDate(d.getDate() + (dow === 0 ? -6 : 1 - dow));
-      d.setHours(0, 0, 0, 0);
-      return d;
-    }
-
-    function weekDays(monday) {
-      return Array.from({ length: 7 }, (_, i) => {
-        const d = new Date(monday);
-        d.setDate(d.getDate() + i);
-        return d;
-      });
-    }
-
-    function weekLabel(monday) {
-      const sun = new Date(monday);
-      sun.setDate(sun.getDate() + 6);
-      if (monday.getMonth() === sun.getMonth()) {
-        return `${MONTH_SHORT[monday.getMonth()]} ${monday.getDate()} – ${sun.getDate()}, ${monday.getFullYear()}`;
-      }
-      return `${MONTH_SHORT[monday.getMonth()]} ${monday.getDate()} – ${MONTH_SHORT[sun.getMonth()]} ${sun.getDate()}, ${sun.getFullYear()}`;
-    }
-
     function load() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
       catch { return []; }
@@ -406,93 +391,86 @@
       }
     }
 
-    let weekMonday  = getMonday(new Date());
-    let selectedDate = toDateStr(new Date());
+    let viewMode = "month";
 
     function render() {
       const expenses = load();
-      const todayStr = toDateStr(new Date());
-      const days     = weekDays(weekMonday);
+      const now      = new Date();
 
-      // Week label & total
-      document.getElementById("week-label").textContent = weekLabel(weekMonday);
-      const weekDates = new Set(days.map(toDateStr));
-      const weekSum   = expenses.filter(e => weekDates.has(e.date)).reduce((a, e) => a + e.amount, 0);
-      document.getElementById("total").textContent = "₹" + weekSum.toFixed(2);
+      // Filter by view mode
+      const filtered = viewMode === "month"
+        ? expenses.filter(e => {
+            const d = new Date(e.date + "T00:00:00");
+            return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+          })
+        : expenses;
 
-      // Day tabs
-      const tabsEl = document.getElementById("day-tabs");
-      tabsEl.innerHTML = "";
-      days.forEach(d => {
-        const ds  = toDateStr(d);
-        const has = expenses.some(e => e.date === ds);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = [
-          "day-tab",
-          ds === selectedDate ? "active" : "",
-          ds === todayStr     ? "today"  : "",
-        ].join(" ").trim();
-        btn.dataset.date = ds;
-        btn.innerHTML = `
-          <span class="day-name">${DAY_SHORT[d.getDay()]}</span>
-          <span class="day-num">${d.getDate()}</span>
-          <span class="${has ? "day-dot" : "day-spacer"}"></span>
-        `;
-        tabsEl.appendChild(btn);
-      });
+      // Total card
+      const totalSum = filtered.reduce((a, e) => a + e.amount, 0);
+      document.getElementById("total-label").textContent = viewMode === "month" ? "This month" : "All time";
+      document.getElementById("total").textContent = "₹" + totalSum.toFixed(2);
 
-      // Day heading
-      const selD = new Date(selectedDate + "T00:00:00");
-      document.getElementById("day-heading").textContent =
-        `${DAY_FULL[selD.getDay()]}, ${MONTH_SHORT[selD.getMonth()]} ${selD.getDate()}`;
-      document.getElementById("add-to-day").textContent = DAY_FULL[selD.getDay()];
+      // List heading & total
+      const headingEl  = document.getElementById("day-heading");
+      const dayTotalEl = document.getElementById("day-total");
+      headingEl.textContent  = viewMode === "month"
+        ? MONTH_SHORT[now.getMonth()] + " " + now.getFullYear()
+        : "All Expenses";
+      dayTotalEl.textContent = filtered.length ? "₹" + totalSum.toFixed(2) : "";
 
-      // Day expenses
-      const dayExp  = expenses.filter(e => e.date === selectedDate);
-      const daySum  = dayExp.reduce((a, e) => a + e.amount, 0);
-      document.getElementById("day-total").textContent = dayExp.length ? "₹" + daySum.toFixed(2) : "";
-
+      // Expense list grouped by date, newest first
+      const sorted   = filtered.slice().sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
       const list     = document.getElementById("expense-list");
       const emptyMsg = document.getElementById("empty-msg");
       list.innerHTML = "";
-      emptyMsg.style.display = dayExp.length ? "none" : "block";
+      emptyMsg.style.display = sorted.length ? "none" : "block";
 
-      renderChart();
+      const groups = {};
+      sorted.forEach(e => { (groups[e.date] = groups[e.date] || []).push(e); });
 
-      dayExp.slice().reverse().forEach(e => {
-        const li   = document.createElement("li");
-        const icon = CATEGORY_ICONS[e.category] || "📦";
-        li.innerHTML = `
-          <div class="expense-info">
-            <div class="expense-name">${escHtml(e.name)}</div>
-            <div class="expense-category"><span class="badge ${e.category}" title="${e.category}">${icon}</span></div>
-          </div>
-          <span class="expense-amount">₹${e.amount.toFixed(2)}</span>
-          <button class="delete-btn" data-id="${e.id}" title="Delete">&#x2715;</button>
+      Object.keys(groups).sort((a, b) => b.localeCompare(a)).forEach(date => {
+        const exps     = groups[date];
+        const groupSum = exps.reduce((a, e) => a + e.amount, 0);
+        const d        = new Date(date + "T00:00:00");
+
+        const headerLi = document.createElement("li");
+        headerLi.className = "date-group-header";
+        headerLi.innerHTML = `
+          <span>${DAY_SHORT[d.getDay()]}, ${MONTH_SHORT[d.getMonth()]} ${d.getDate()}</span>
+          <span>₹${groupSum.toFixed(2)}</span>
         `;
-        list.appendChild(li);
+        list.appendChild(headerLi);
+
+        exps.forEach(e => {
+          const li   = document.createElement("li");
+          const icon = CATEGORY_ICONS[e.category] || "📦";
+          li.innerHTML = `
+            <div class="expense-info">
+              <div class="expense-name">${escHtml(e.name)}</div>
+              <div class="expense-category"><span class="badge ${e.category}" title="${e.category}">${icon}</span></div>
+            </div>
+            <span class="expense-amount">₹${e.amount.toFixed(2)}</span>
+            <button class="delete-btn" data-id="${e.id}" title="Delete">&#x2715;</button>
+          `;
+          list.appendChild(li);
+        });
       });
+
+      renderChart(filtered);
     }
 
-    // Tab click
-    document.getElementById("day-tabs").addEventListener("click", e => {
-      const tab = e.target.closest(".day-tab");
-      if (!tab) return;
-      selectedDate = tab.dataset.date;
+    // View toggle
+    document.getElementById("btn-month").addEventListener("click", () => {
+      viewMode = "month";
+      document.getElementById("btn-month").classList.add("active");
+      document.getElementById("btn-all").classList.remove("active");
       render();
     });
 
-    // Week nav
-    document.getElementById("prev-week").addEventListener("click", () => {
-      weekMonday.setDate(weekMonday.getDate() - 7);
-      selectedDate = toDateStr(weekMonday);
-      render();
-    });
-
-    document.getElementById("next-week").addEventListener("click", () => {
-      weekMonday.setDate(weekMonday.getDate() + 7);
-      selectedDate = toDateStr(weekMonday);
+    document.getElementById("btn-all").addEventListener("click", () => {
+      viewMode = "all";
+      document.getElementById("btn-all").classList.add("active");
+      document.getElementById("btn-month").classList.remove("active");
       render();
     });
 
@@ -504,7 +482,7 @@
       const category = document.getElementById("category").value;
       if (!name || isNaN(amount) || amount <= 0) return;
       const expenses = load();
-      expenses.push({ id: Date.now(), date: selectedDate, name, amount, category });
+      expenses.push({ id: Date.now(), date: toDateStr(new Date()), name, amount, category });
       save(expenses);
       render();
       e.target.reset();
@@ -520,19 +498,16 @@
       render();
     });
 
-    function renderChart() {
-      const expenses = load();
-      const dayExp   = expenses.filter(e => e.date === selectedDate);
-
+    function renderChart(filtered) {
       const wrap    = document.querySelector(".chart-wrap");
       const emptyEl = document.getElementById("chart-empty");
+      const now     = new Date();
 
-      // Update heading to match selected day
-      const selD = new Date(selectedDate + "T00:00:00");
-      document.querySelector("#chart-card h2").textContent =
-        `${DAY_FULL[selD.getDay()]}, ${MONTH_SHORT[selD.getMonth()]} ${selD.getDate()} — by category`;
+      document.querySelector("#chart-card h2").textContent = viewMode === "month"
+        ? MONTH_SHORT[now.getMonth()] + " " + now.getFullYear() + " — by category"
+        : "All time — by category";
 
-      if (dayExp.length === 0) {
+      if (filtered.length === 0) {
         wrap.style.display    = "none";
         emptyEl.style.display = "block";
         return;
@@ -542,7 +517,7 @@
 
       // Tally by category
       const totals = {};
-      dayExp.forEach(e => { totals[e.category] = (totals[e.category] || 0) + e.amount; });
+      filtered.forEach(e => { totals[e.category] = (totals[e.category] || 0) + e.amount; });
       const total   = Object.values(totals).reduce((a, b) => a + b, 0);
       const entries = Object.entries(totals).sort((a, b) => b[1] - a[1]);
 
@@ -597,6 +572,35 @@
         </div>
       `).join("");
     }
+
+    function exportCSV() {
+      const expenses = load();
+      const now      = new Date();
+      const filtered = viewMode === "month"
+        ? expenses.filter(e => {
+            const d = new Date(e.date + "T00:00:00");
+            return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+          })
+        : expenses;
+
+      const sorted = filtered.slice().sort((a, b) => a.date.localeCompare(b.date) || a.id - b.id);
+      const rows   = [["Date", "Name", "Category", "Amount (₹)"]];
+      sorted.forEach(e => rows.push([e.date, `"${e.name.replace(/"/g, '""')}"`, e.category, e.amount.toFixed(2)]));
+
+      const csv      = rows.map(r => r.join(",")).join("\n");
+      const blob     = new Blob([csv], { type: "text/csv" });
+      const url      = URL.createObjectURL(blob);
+      const label    = viewMode === "month"
+        ? `expenses-${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`
+        : "expenses-all";
+      const a        = document.createElement("a");
+      a.href         = url;
+      a.download     = label + ".csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById("export-btn").addEventListener("click", exportCSV);
 
     migrate();
     render();
